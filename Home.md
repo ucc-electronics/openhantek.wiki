@@ -10,7 +10,8 @@ Here de device dialog of no scopes have been found:<br>
 ![deviceDialog when no scope is connected](https://github.com/ucc-electronics/openhantek/blob/openGLfor6022be/doc/startupNoScope.png)
 <br>
 If a scope has been found then the device dialog checks if the firmware has been loaded and it has a button to perform a firmware download. Once a scope with valid firmware has been found we can connect to this scope and control it with the openhantek GUI. 
-![device dialog with scope connected](https://github.com/ucc-electronics/openhantek/blob/openGLfor6022be/doc/startScopeConnected.png)
+![device dialog with scope connected](https://github.com/ucc-electronics/openhantek/blob/openGLfor6022be/doc/startScopeConnected.png) 
+<br>
 ## Connecting to a device
 When connecting to a device a device class is created which can either be a hantek6022 class or a dummy device both of which are subclasses of baseDevice. The device classes contain the specifications of their capabilities (possible timebase, sampling rates provided, possible hardware gains) and their have their current settings associated, which of course depend on their capabilities. During the connection process a new data creation thread is started which in case of the real scope will get current traces from the hardware and in case of the dummy scope will calculate the sine and rectangular wave. The data array mixes data from channel 1 and channel 2 of the scope such that all even indexes contain trace data from channel one while the odd indexes have channel 2 data. This is disentangled by the "processData" function which separates them into 2 _sample_ arrays.
 Then the dataAnalyser is started which again has its own thread to analyse the data, calculate the maths channels as well as Fourier transform and which prepares the data for plotting.
