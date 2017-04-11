@@ -2,11 +2,13 @@
 This is an attempt to make OpenHantek work on the Hantek6022BE USB digital storage Oscilloscope (DSO).
 Openhantek was originally developed by Oliver Haag for the more expensive Hantek DSO series 2000 and 5000. The software provided a complete graphical user interface based on Qt-4 and an openGL plot widget to display the scope traces. Later the program was ported to QT-5 and attempts were made to integrate the Hantek60222BE.
 The Hantek6022BE is a very cheap dual channel DSO with 20 MHz bandwidth (max 48 MHz sampling frequency). Even though this scope is extremely simple and it will not fulfil requirements of an average electronics engineer it is still useful to look at signals coming e.g. from embedded systems where signals are usually slow and often only digital signals need to be observed.
-Here is a photo of the hardware we are talking about:<br>
+Here is a photo of the hardware we are talking about:
+<br>
 ![photo of Hantek6022be](https://github.com/ucc-electronics/openhantek/blob/openGLfor6022be/doc/Hantek6022be.png)
 ## Starting openhantek
 When the program is started it will first setup the classe deviceList into which all known Hantek scope models are registered with their USB VendorId and ProductId. When "updating" the deviceList the USB bus is checked for these Ids and all connected devices are extracted. Then a deviceDialog class is called. If no known scopes have been found the program prints a list of all known devices and it proposes to connect a demo device, which can be used for testing. This device generates a sine wave of +- 1V and a rectangular wave of 0..1V with a frequency of 1 kHz. These can be used to test if the scope behaves as expected if the timebase or the gains are changed.
-Here de device dialog of no scopes have been found:<br>
+Here de device dialog of no scopes have been found:
+<br>
 ![deviceDialog when no scope is connected](https://github.com/ucc-electronics/openhantek/blob/openGLfor6022be/doc/startupNoScope.png)
 <br>
 If a scope has been found then the device dialog checks if the firmware has been loaded and it has a button to perform a firmware download. Once a scope with valid firmware has been found we can connect to this scope and control it with the openhantek GUI. 
