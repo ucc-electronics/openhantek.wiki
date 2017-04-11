@@ -6,5 +6,12 @@ Here is a photo of the hardware we are talking about:<br>
 ![photo of Hantek6022be](https://github.com/ucc-electronics/openhantek/blob/openGLfor6022be/doc/Hantek6022be.png)
 ## Starting openhantek
 When the program is started it will first setup the classe deviceList into which all known Hantek scope models are registered with their USB VendorId and ProductId. When "updating" the deviceList the USB bus is checked for these Ids and all connected devices are extracted. Then a deviceDialog class is called. If no known scopes have been found the program prints a list of all known devices and it proposes to connect a demo device, which can be used for testing. This device generates a sine wave of +- 1V and a rectangular wave of 0..1V with a frequency of 1 kHz. These can be used to test if the scope behaves as expected if the timebase or the gains are changed.
-Here de device dialog of no scopes have been found:
+Here de device dialog of no scopes have been found:<br>
 ![deviceDialog when no scope is connected](https://github.com/ucc-electronics/openhantek/blob/openGLfor6022be/doc/startupNoScope.png)
+<br>
+If a scope has been found then the device dialog checks if the firmware has been loaded and it has a button to perform a firmware download. Once a scope with valid firmware has been found we can connect to this scope and control it with the openhantek GUI. 
+## Connecting to a device
+When connecting to a device a device class is created which can either be a hantek6022 class or a dummy device both of which are subclasses of baseDevice. The device classes contain the specifications of their capabilities (possible timebase, sampling rates provided, possible hardware gains) and their have their current settings associated, which of course depend on their capabilities. During the connection process a new data creation thread is started which in case of the real scope will get current traces from the hardware and in case of the dummy scope will calculate the sine and rectangular wave. The data array mixes data from channel 1 and channel 2 of the scope such that all even indexes contain trace data from channel one while the odd indexes have channel 2 data. This is disentangled by the "processData" function which separates them into 2 _sample_ arrays.
+Then the dataAnalyser is started which again has its own thread to analyse the data, calculate the maths channels as well as Fourier transform and which prepares the data for plotting.
+## The Demo Device
+As already mentioned the demo device generates a 
